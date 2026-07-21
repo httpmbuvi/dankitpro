@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Contact | Danki Super Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+    <!-- Sidebar Menu -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-layer-group" style="color: var(--accent-color);"></i>
+                Danki CMS
+            </div>
+        </div>
+
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="dashboard.html" class="nav-link"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+            </li>
+
+            <div class="nav-section">Website Pages</div>
+            <li class="nav-item">
+                <a href="edit-homepage.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a>
+            </li>
+            <li class="nav-item">
+                <a href="edit-about.html" class="nav-link"><i class="fa-solid fa-circle-info"></i> About</a>
+            </li>
+            <li class="nav-item">
+                <a href="edit-portfolio.html" class="nav-link"><i class="fa-solid fa-briefcase"></i> Portfolio</a>
+            </li>
+            <li class="nav-item">
+                <a href="edit-clients.html" class="nav-link"><i class="fa-solid fa-users"></i> Clients</a>
+            </li>
+            <li class="nav-item">
+                <a href="edit-tutorials.html" class="nav-link"><i class="fa-solid fa-graduation-cap"></i> Tutorials</a>
+            </li>
+            <li class="nav-item">
+                <a href="edit-contact.html" class="nav-link"><i class="fa-solid fa-envelope"></i> Contact</a>
+            </li>
+
+            <div class="nav-section">System</div>
+            <li class="nav-item">
+                <a href="../index.html" class="nav-link" style="color: var(--success);"><i class="fa-solid fa-globe"></i> View Site</a>
+            </li>
+            <li class="nav-item">
+                <a href="login.html" class="nav-link" style="color: var(--danger);"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="topbar">
+            <h1 class="page-title">Website Editor: Contact Page</h1>
+        </header>
+
+        <div class="dashboard-container">
+            <div class="glass-panel" style="padding: 32px; max-width: 800px; margin: 0 auto;">
+                <h3 style="margin-bottom: 24px; font-weight: 600; border-bottom: 1px solid var(--glass-border); padding-bottom: 12px;">Header Section</h3>
+                
+                <form id="editForm">
+                    <div class="form-group">
+                        <label>Page Title</label>
+                        <input type="text" id="pageTitle" class="form-control" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 32px;">
+                        <label>Page Subtitle</label>
+                        <textarea id="pageSubtitle" class="form-control" rows="3" required></textarea>
+                    </div>
+
+                    <div style="display: flex; gap: 16px; align-items: center;">
+                        <button type="submit" class="btn-primary" style="width: 200px;">
+                            <i class="fa-solid fa-floppy-disk" style="margin-right: 8px;"></i> Save Changes
+                        </button>
+                        <span id="saveStatus" style="color: var(--success); display: none; font-weight: 500;"><i class="fa-solid fa-check"></i> Published Successfully!</span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const rawData = localStorage.getItem('danki_contact_data');
+            if(rawData) {
+                const data = JSON.parse(rawData);
+                document.getElementById('pageTitle').value = data.title || '';
+                document.getElementById('pageSubtitle').value = data.subtitle || '';
+            }
+        });
+
+        document.getElementById('editForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Saving...';
+
+            const payload = {
+                title: document.getElementById('pageTitle').value,
+                subtitle: document.getElementById('pageSubtitle').value
+            };
+
+            localStorage.setItem('danki_contact_data', JSON.stringify(payload));
+            
+            setTimeout(() => {
+                const status = document.getElementById('saveStatus');
+                status.style.display = 'inline-block';
+                setTimeout(() => status.style.display = 'none', 3000);
+                btn.innerHTML = originalText;
+            }, 500);
+        });
+    </script>
+</body>
+</html>

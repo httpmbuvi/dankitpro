@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Device Previewer - Dankit-Pro CMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        body {
+            background-color: var(--nav-bg);
+            color: var(--text-color);
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        .preview-header {
+            background: rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .preview-container {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0f1218;
+            padding: 24px;
+        }
+        .device-frame {
+            background: white;
+            border-radius: 24px;
+            border: 12px solid #333;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+        }
+        .device-frame iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #fff;
+        }
+        .frame-laptop {
+            width: 1024px;
+            height: 700px;
+            border-width: 16px 16px 24px 16px;
+            border-radius: 12px;
+        }
+        .frame-phone {
+            width: 375px;
+            height: 812px;
+            border-width: 48px 16px;
+            border-radius: 40px;
+        }
+        .device-btn {
+            background: transparent;
+            color: #888;
+            border: 1px solid #444;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .device-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="preview-header">
+        <div>
+            <a href="dashboard.html" class="btn btn-outline-light btn-sm"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+        </div>
+        <div class="d-flex gap-2 align-items-center">
+            <span class="text-muted me-2 small fw-bold text-uppercase">Preview Mode</span>
+            <button class="device-btn" id="btn-phone" onclick="setDevice('phone')">
+                <i class="fa-solid fa-mobile-screen-button"></i> Phone
+            </button>
+            <button class="device-btn active" id="btn-laptop" onclick="setDevice('laptop')">
+                <i class="fa-solid fa-laptop"></i> Laptop
+            </button>
+        </div>
+        <div>
+            <a href="../index.html" target="_blank" class="btn btn-premium btn-sm"><i class="fa-solid fa-globe"></i> Open Live Site</a>
+        </div>
+    </div>
+
+    <div class="preview-container">
+        <div id="deviceFrame" class="device-frame frame-laptop">
+            <iframe id="previewIframe" src="../index.html"></iframe>
+        </div>
+    </div>
+
+    <script>
+        function setDevice(type) {
+            document.getElementById('btn-phone').classList.remove('active');
+            document.getElementById('btn-laptop').classList.remove('active');
+            
+            const frame = document.getElementById('deviceFrame');
+            if (type === 'phone') {
+                document.getElementById('btn-phone').classList.add('active');
+                frame.className = 'device-frame frame-phone';
+            } else {
+                document.getElementById('btn-laptop').classList.add('active');
+                frame.className = 'device-frame frame-laptop';
+            }
+        }
+    </script>
+</body>
+</html>

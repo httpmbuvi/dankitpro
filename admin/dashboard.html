@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Danki Super Admin</title>
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- Sidebar Menu -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-layer-group" style="color: var(--accent-color);"></i>
+                Danki CMS
+            </div>
+        </div>
+
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="dashboard.html" class="nav-link"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+            </li>
+
+            <div class="nav-section">Website Pages</div>
+            <li class="nav-item">
+                <a href="edit-homepage.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a>
+            </li>
+            <li class="nav-item">
+                <a href="edit-about.html" class="nav-link"><i class="fa-solid fa-circle-info"></i> About</a>
+            </li>
+            <li class="nav-item">
+                <a href="edit-portfolio.html" class="nav-link"><i class="fa-solid fa-briefcase"></i> Portfolio</a>
+            </li>
+            <li class="nav-item">
+                <a href="edit-clients.html" class="nav-link"><i class="fa-solid fa-users"></i> Clients</a>
+            </li>
+            <li class="nav-item">
+                <a href="edit-tutorials.html" class="nav-link"><i class="fa-solid fa-graduation-cap"></i> Tutorials</a>
+            </li>
+            <li class="nav-item">
+                <a href="edit-contact.html" class="nav-link"><i class="fa-solid fa-envelope"></i> Contact</a>
+            </li>
+
+            <div class="nav-section">System</div>
+            <li class="nav-item">
+                <a href="preview.html" class="nav-link" style="color: var(--primary-color);"><i class="fa-solid fa-desktop"></i> Device Previewer</a>
+            </li>
+            <li class="nav-item">
+                <a href="../index.html" class="nav-link" style="color: var(--success);"><i class="fa-solid fa-globe"></i> View Site</a>
+            </li>
+            <li class="nav-item">
+                <a href="login.html" class="nav-link" style="color: var(--danger);"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Topbar -->
+        <header class="topbar">
+            <h1 class="page-title">Overview</h1>
+            
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <div class="global-search" style="position: relative;">
+                    <i class="fa-solid fa-search" style="position: absolute; left: 12px; top: 10px; color: var(--text-secondary); font-size: 14px;"></i>
+                    <input type="text" class="form-control" placeholder="Search globally..." style="padding-left: 36px; width: 250px; background: rgba(0,0,0,0.2); border-radius: 20px;">
+                </div>
+                <div class="user-profile" id="profileDropdown">
+                    <div style="text-align: right;">
+                        <div style="font-size: 14px; font-weight: 600;">Super Admin</div>
+                        <div style="font-size: 12px; color: var(--text-secondary);">Full Access</div>
+                    </div>
+                    <div class="avatar">SA</div>
+                </div>
+                <button id="logoutBtn" style="background:none; border:none; color:var(--text-secondary); cursor:pointer; font-size:18px;" title="Logout">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard Widgets -->
+        <div class="dashboard-container">
+            
+            <!-- Stats Row -->
+            <div class="stats-grid">
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon"><i class="fa-solid fa-video"></i></div>
+                    <div class="stat-info">
+                        <h4>Total Videos</h4>
+                        <div class="value">142</div>
+                    </div>
+                </div>
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                    <div class="stat-info">
+                        <h4>Website Visitors</h4>
+                        <div class="value">24,592</div>
+                    </div>
+                </div>
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon"><i class="fa-solid fa-hard-drive"></i></div>
+                    <div class="stat-info">
+                        <h4>Storage Used</h4>
+                        <div class="value">8.4 GB</div>
+                    </div>
+                </div>
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon"><i class="fa-solid fa-comments"></i></div>
+                    <div class="stat-info">
+                        <h4>Pending Comments</h4>
+                        <div class="value">14</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Global Settings Row -->
+            <div class="glass-panel" style="margin-bottom: 24px; padding: 24px;">
+                <h3 style="margin-bottom: 20px; font-weight: 600;"><i class="fa-solid fa-gear text-primary"></i> Global Site Settings</h3>
+                <form id="faviconForm">
+                    <div class="row align-items-end g-3">
+                        <div class="col-md-4">
+                            <label style="margin-bottom: 8px; font-weight: 500;">Browser Tab Icon (Favicon)</label>
+                            <input type="file" id="faviconUpload" class="form-control" accept="image/*">
+                            <small class="text-muted" style="display: block; margin-top: 5px;">Recommended: 1:1 square (PNG, ICO).</small>
+                        </div>
+                        <div class="col-md-1">
+                            <img id="faviconPreview" src="" style="width: 48px; height: 48px; border-radius: 8px; display: none; object-fit: cover; border: 2px solid var(--primary-color);">
+                        </div>
+                        <div class="col-md-4">
+                            <label style="margin-bottom: 8px; font-weight: 500;">Main Website Logo</label>
+                            <input type="file" id="logoUpload" class="form-control" accept="image/*">
+                            <small class="text-muted" style="display: block; margin-top: 5px;">Replaces text logo on all pages.</small>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="d-flex flex-column align-items-center">
+                                <img id="logoPreview" src="" style="width: auto; height: 48px; max-width: 100%; border-radius: 4px; display: none; object-fit: contain; border: 2px solid var(--primary-color); margin-bottom: 8px;">
+                                <button type="button" id="clearLogoBtn" class="btn btn-sm btn-danger w-100" style="display:none; font-weight: bold;"><i class="fa-solid fa-trash me-1"></i> Delete Image</button>
+                            </div>
+                        </div>
+                        <div class="col-md-2 text-end">
+                            <button type="submit" class="btn btn-premium w-100" style="padding: 12px;"><i class="fa-solid fa-floppy-disk"></i> Save Settings</button>
+                        </div>
+                    </div>
+                    
+                    <div class="row align-items-end g-3 mt-3 pt-3" style="border-top: 1px solid var(--glass-border);">
+                        <div class="col-md-4">
+                            <label style="margin-bottom: 8px; font-weight: 500;">Fallback Text Logo</label>
+                            <input type="text" id="logoText" class="form-control" placeholder="e.g. Dankit Pro">
+                            <small class="text-muted" style="display: block; margin-top: 5px;">Displayed only when image logo is cleared.</small>
+                        </div>
+                        <div class="col-md-5 d-flex align-items-center mb-4">
+                            <div class="form-check form-switch" style="font-size: 1.1rem;">
+                                <input class="form-check-input" type="checkbox" id="logoAnimatedToggle">
+                                <label class="form-check-label ms-2 text-white" for="logoAnimatedToggle" style="font-weight:500;">Enable Golden 3D Animation</label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="charts-grid">
+                <div class="chart-card glass-panel">
+                    <div class="chart-header">
+                        <h3>Traffic Analytics</h3>
+                        <select class="form-control" style="width: auto; padding: 4px 10px; font-size: 12px;">
+                            <option>This Week</option>
+                            <option>This Month</option>
+                        </select>
+                    </div>
+                    <canvas id="trafficChart" height="100"></canvas>
+                </div>
+                
+                <div class="chart-card glass-panel">
+                    <div class="chart-header">
+                        <h3>Recent Activities</h3>
+                    </div>
+                    <ul class="activity-list">
+                        <li class="activity-item">
+                            <div class="activity-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                            <div class="activity-details">
+                                <h5>Uploaded "Campaign 2026.mp4"</h5>
+                                <p>Super Admin • 2 mins ago</p>
+                            </div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-icon"><i class="fa-solid fa-pen-to-square"></i></div>
+                            <div class="activity-details">
+                                <h5>Edited Homepage Hero</h5>
+                                <p>Admin • 1 hour ago</p>
+                            </div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-icon"><i class="fa-solid fa-database"></i></div>
+                            <div class="activity-details">
+                                <h5>Database Backup Completed</h5>
+                                <p>System • 4 hours ago</p>
+                            </div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-icon"><i class="fa-solid fa-image"></i></div>
+                            <div class="activity-details">
+                                <h5>Added 5 images to Gallery</h5>
+                                <p>Admin • Yesterday</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="js/admin.js"></script>
+    <script>
+        // Favicon & Logo Logic
+        let faviconBase64 = '';
+        let logoBase64 = '';
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const rawFavicon = localStorage.getItem('danki_site_favicon');
+            if (rawFavicon) {
+                const preview = document.getElementById('faviconPreview');
+                preview.src = rawFavicon;
+                preview.style.display = 'block';
+            }
+            const rawLogo = localStorage.getItem('danki_site_logo');
+            if (rawLogo) {
+                const logoPreview = document.getElementById('logoPreview');
+                logoPreview.src = rawLogo;
+                logoPreview.style.display = 'block';
+                document.getElementById('clearLogoBtn').style.display = 'block';
+            }
+            
+            // Load text logo settings
+            const savedLogoText = localStorage.getItem('danki_site_logo_text');
+            if (savedLogoText) document.getElementById('logoText').value = savedLogoText;
+            
+            const isAnimated = localStorage.getItem('danki_site_logo_animated') !== 'false';
+            document.getElementById('logoAnimatedToggle').checked = isAnimated;
+        });
+
+        document.getElementById('clearLogoBtn').addEventListener('click', function() {
+            localStorage.removeItem('danki_site_logo');
+            document.getElementById('logoPreview').style.display = 'none';
+            this.style.display = 'none';
+            document.getElementById('logoUpload').value = '';
+            alert('Custom logo cleared! The Golden Text logo will now be used.');
+            setTimeout(() => window.location.reload(), 500);
+        });
+
+        document.getElementById('faviconUpload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if(file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    faviconBase64 = event.target.result;
+                    const preview = document.getElementById('faviconPreview');
+                    preview.src = faviconBase64;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.getElementById('logoUpload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if(file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    logoBase64 = event.target.result;
+                    const preview = document.getElementById('logoPreview');
+                    preview.src = logoBase64;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.getElementById('faviconForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            let updated = false;
+            
+            if (faviconBase64) {
+                localStorage.setItem('danki_site_favicon', faviconBase64);
+                
+                // Live update current page
+                let link = document.querySelector("link[rel~='icon']");
+                if (!link) {
+                    link = document.createElement('link');
+                    link.rel = 'icon';
+                    document.head.appendChild(link);
+                }
+                link.href = faviconBase64;
+                updated = true;
+            }
+            
+            if (typeof logoBase64 !== 'undefined' && logoBase64) {
+                localStorage.setItem('danki_site_logo', logoBase64);
+                updated = true;
+            }
+            
+            // Save text logo settings
+            const logoText = document.getElementById('logoText').value;
+            if (logoText) {
+                localStorage.setItem('danki_site_logo_text', logoText);
+                updated = true;
+            }
+            
+            const isAnimated = document.getElementById('logoAnimatedToggle').checked;
+            localStorage.setItem('danki_site_logo_animated', isAnimated);
+            updated = true;
+
+            if (updated) {
+                const btn = e.target.querySelector('button');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Saved!';
+                btn.style.background = 'var(--success)';
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = '';
+                }, 2000);
+            } else {
+                alert('Please select an image to upload.');
+            }
+        });
+
+        // Chart.js initialization
+        document.addEventListener("DOMContentLoaded", function() {
+            const ctx = document.getElementById('trafficChart').getContext('2d');
+            
+            // Gradient fill
+            let gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, 'rgba(99, 102, 241, 0.5)');   
+            gradient.addColorStop(1, 'rgba(99, 102, 241, 0.0)');
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Visitors',
+                        data: [1200, 1900, 1500, 2200, 1800, 2800, 3100],
+                        borderColor: '#6366f1',
+                        backgroundColor: gradient,
+                        borderWidth: 2,
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: '#0a0a0a',
+                        pointBorderColor: '#6366f1',
+                        pointBorderWidth: 2,
+                        pointRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            ticks: { color: '#a0a0a0' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#a0a0a0' }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

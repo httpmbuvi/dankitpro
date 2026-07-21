@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Homepage | Danki Super Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+    <!-- Sidebar Menu -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-layer-group" style="color: var(--accent-color);"></i>
+                Danki CMS
+            </div>
+        </div>
+
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="dashboard.html" class="nav-link"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+            </li>
+
+            <div class="nav-section">Website Pages</div>
+            <li class="nav-item">
+                <a href="edit-homepage.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a>
+            </li>
+            <li class="nav-item">
+                <a href="edit-about.html" class="nav-link"><i class="fa-solid fa-circle-info"></i> About</a>
+            </li>
+            <li class="nav-item">
+                <a href="edit-portfolio.html" class="nav-link"><i class="fa-solid fa-briefcase"></i> Portfolio</a>
+            </li>
+            <li class="nav-item">
+                <a href="edit-clients.html" class="nav-link"><i class="fa-solid fa-users"></i> Clients</a>
+            </li>
+            <li class="nav-item">
+                <a href="edit-tutorials.html" class="nav-link"><i class="fa-solid fa-graduation-cap"></i> Tutorials</a>
+            </li>
+            <li class="nav-item">
+                <a href="edit-contact.html" class="nav-link"><i class="fa-solid fa-envelope"></i> Contact</a>
+            </li>
+
+            <div class="nav-section">System</div>
+            <li class="nav-item">
+                <a href="../index.html" class="nav-link" style="color: var(--success);"><i class="fa-solid fa-globe"></i> View Site</a>
+            </li>
+            <li class="nav-item">
+                <a href="login.html" class="nav-link" style="color: var(--danger);"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Topbar -->
+        <header class="topbar">
+            <h1 class="page-title">Website Editor: Homepage</h1>
+        </header>
+
+        <div class="dashboard-container">
+            <div class="glass-panel" style="padding: 32px; max-width: 800px; margin: 0 auto;">
+                <h3 style="margin-bottom: 24px; font-weight: 600; border-bottom: 1px solid var(--glass-border); padding-bottom: 12px;">Hero Section</h3>
+                
+                <form id="editHomepageForm">
+                    <div class="form-group">
+                        <label>Hero Title (HTML allowed)</label>
+                        <input type="text" id="heroTitle" class="form-control" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 32px;">
+                        <label>Hero Subtitle</label>
+                        <textarea id="heroSubtitle" class="form-control" rows="3" required></textarea>
+                    </div>
+
+                    <h3 style="margin-bottom: 24px; font-weight: 600; border-bottom: 1px solid var(--glass-border); padding-bottom: 12px; margin-top: 32px;">Slideshow Manager</h3>
+                    <div style="background: rgba(255,255,255,0.05); padding: 24px; border-radius: 12px; margin-bottom: 32px;">
+                        <div class="form-group">
+                            <label>Add Slideshow Image (Upload)</label>
+                            <input type="file" id="slideImage" class="form-control" accept="image/*">
+                        </div>
+                        <button type="button" id="addSlideBtn" class="btn btn-outline-premium" style="width: 100%; border: 1px solid var(--primary-color); background: transparent; color: white; padding: 10px; border-radius: 8px;"><i class="fa-solid fa-plus"></i> Add Slide</button>
+                    </div>
+                    <div id="slideshowList" style="margin-bottom: 32px; display: flex; gap: 12px; flex-wrap: wrap;">
+                        <!-- Injected JS -->
+                    </div>
+
+                    <h3 style="margin-bottom: 24px; font-weight: 600; border-bottom: 1px solid var(--glass-border); padding-bottom: 12px;">Services Section</h3>
+                    
+                    <div class="form-group">
+                        <label>Services Header</label>
+                        <input type="text" id="servicesHeader" class="form-control" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 32px;">
+                        <label>Services Subheader</label>
+                        <textarea id="servicesSubheader" class="form-control" rows="2" required></textarea>
+                    </div>
+
+                    <h3 style="margin-bottom: 24px; font-weight: 600; border-bottom: 1px solid var(--glass-border); padding-bottom: 12px;">Why Dankit-Pro & Statistics</h3>
+                    <div class="form-group">
+                        <label>Section Title</label>
+                        <input type="text" id="whyTitle" class="form-control" placeholder="We Build Trust Through Innovation.">
+                    </div>
+                    <div class="form-group">
+                        <label>Section Subtitle</label>
+                        <textarea id="whySubtitle" class="form-control" rows="2" placeholder="Partner with a team that puts your vision first..."></textarea>
+                    </div>
+                    <div class="form-group mb-4">
+                        <label>Section Image (Upload)</label>
+                        <input type="file" id="whyImage" class="form-control" accept="image/*">
+                        <img id="whyImagePreview" src="" style="max-width: 200px; margin-top: 10px; display: none; border-radius: 8px;">
+                    </div>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3">
+                            <label>Completed Projects</label>
+                            <input type="number" id="statCompleted" class="form-control">
+                        </div>
+                        <div class="col-md-3">
+                            <label>Happy Clients</label>
+                            <input type="number" id="statClients" class="form-control">
+                        </div>
+                        <div class="col-md-3">
+                            <label>Years Experience</label>
+                            <input type="number" id="statYears" class="form-control">
+                        </div>
+                        <div class="col-md-3">
+                            <label>Client Satisfaction (%)</label>
+                            <input type="number" id="statSatisfaction" class="form-control">
+                        </div>
+                    </div>
+
+                    <h3 style="margin-bottom: 24px; font-weight: 600; border-bottom: 1px solid var(--glass-border); padding-bottom: 12px; margin-top: 32px;">Call to Action Section</h3>
+                    
+                    <div class="form-group">
+                        <label>CTA Header</label>
+                        <input type="text" id="ctaHeader" class="form-control" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 32px;">
+                        <label>CTA Subheader</label>
+                        <textarea id="ctaSubheader" class="form-control" rows="2" required></textarea>
+                    </div>
+
+                    <div style="display: flex; gap: 16px; align-items: center;">
+                        <button type="submit" class="btn-primary" style="width: 200px;">
+                            <i class="fa-solid fa-floppy-disk" style="margin-right: 8px;"></i> Save Changes
+                        </button>
+                        <span id="saveStatus" style="color: var(--success); display: none; font-weight: 500;"><i class="fa-solid fa-check"></i> Published Successfully!</span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/admin.js"></script>
+    <script>
+        let slides = [];
+
+        function renderSlides() {
+            const list = document.getElementById('slideshowList');
+            if(slides.length === 0) {
+                list.innerHTML = '<p style="color: #888;">No slides added.</p>';
+                return;
+            }
+            list.innerHTML = slides.map((img, index) => `
+                <div style="position: relative; width: 120px; height: 80px; border-radius: 8px; overflow: hidden;">
+                    <img src="${img}" style="width: 100%; height: 100%; object-fit: cover;">
+                    <button type="button" onclick="deleteSlide(${index})" style="position: absolute; top: 4px; right: 4px; background: rgba(0,0,0,0.7); border: none; color: var(--danger); border-radius: 50%; width: 24px; height: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center;"><i class="fa-solid fa-times" style="font-size: 12px;"></i></button>
+                </div>
+            `).join('');
+        }
+
+        window.deleteSlide = (index) => {
+            slides.splice(index, 1);
+            localStorage.setItem('danki_homepage_slideshow', JSON.stringify(slides));
+            renderSlides();
+        };
+
+        let tempSlideBase64 = '';
+        document.getElementById('slideImage').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if(file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    tempSlideBase64 = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.getElementById('addSlideBtn').addEventListener('click', () => {
+            if(!tempSlideBase64) {
+                alert('Please select an image first.');
+                return;
+            }
+            slides.push(tempSlideBase64);
+            localStorage.setItem('danki_homepage_slideshow', JSON.stringify(slides));
+            document.getElementById('slideImage').value = '';
+            tempSlideBase64 = '';
+            renderSlides();
+        });
+
+
+        let whyImageBase64 = '';
+        document.getElementById('whyImage').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if(file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    whyImageBase64 = event.target.result;
+                    const preview = document.getElementById('whyImagePreview');
+                    preview.src = whyImageBase64;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load Slides
+            const rawSlides = localStorage.getItem('danki_homepage_slideshow');
+            if (rawSlides) {
+                slides = JSON.parse(rawSlides);
+            } else {
+                slides = [
+                    'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80'
+                ];
+            }
+            renderSlides();
+
+            // Load text data
+            const rawData = localStorage.getItem('danki_homepage_data');
+            if(rawData) {
+                const data = JSON.parse(rawData);
+                document.getElementById('heroTitle').value = data.heroTitle || '';
+                document.getElementById('heroSubtitle').value = data.heroSubtitle || '';
+                document.getElementById('servicesHeader').value = data.servicesHeader || '';
+                document.getElementById('servicesSubheader').value = data.servicesSubheader || '';
+                document.getElementById('whyTitle').value = data.whyTitle || '';
+                document.getElementById('whySubtitle').value = data.whySubtitle || '';
+                document.getElementById('statCompleted').value = data.statCompleted || '';
+                document.getElementById('statClients').value = data.statClients || '';
+                document.getElementById('statYears').value = data.statYears || '';
+                document.getElementById('statSatisfaction').value = data.statSatisfaction || '';
+                document.getElementById('ctaHeader').value = data.ctaHeader || '';
+                document.getElementById('ctaSubheader').value = data.ctaSubheader || '';
+
+                if(data.whyImage) {
+                    whyImageBase64 = data.whyImage;
+                    const preview = document.getElementById('whyImagePreview');
+                    preview.src = whyImageBase64;
+                    preview.style.display = 'block';
+                }
+            }
+        });
+
+        // Save changes to LocalStorage
+        document.getElementById('editHomepageForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Saving...';
+
+            const payload = {
+                heroTitle: document.getElementById('heroTitle').value,
+                heroSubtitle: document.getElementById('heroSubtitle').value,
+                servicesHeader: document.getElementById('servicesHeader').value,
+                servicesSubheader: document.getElementById('servicesSubheader').value,
+                whyTitle: document.getElementById('whyTitle').value,
+                whySubtitle: document.getElementById('whySubtitle').value,
+                whyImage: whyImageBase64,
+                statCompleted: document.getElementById('statCompleted').value,
+                statClients: document.getElementById('statClients').value,
+                statYears: document.getElementById('statYears').value,
+                statSatisfaction: document.getElementById('statSatisfaction').value,
+                ctaHeader: document.getElementById('ctaHeader').value,
+                ctaSubheader: document.getElementById('ctaSubheader').value
+            };
+
+            // Save to LocalStorage instead of Node API
+            localStorage.setItem('danki_homepage_data', JSON.stringify(payload));
+            
+            setTimeout(() => {
+                const status = document.getElementById('saveStatus');
+                status.style.display = 'inline-block';
+                setTimeout(() => status.style.display = 'none', 3000);
+                btn.innerHTML = originalText;
+            }, 500);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Portfolio | Danki Super Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+    <!-- Sidebar Menu -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-layer-group" style="color: var(--accent-color);"></i>
+                Danki CMS
+            </div>
+        </div>
+
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="dashboard.html" class="nav-link"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+            </li>
+
+            <div class="nav-section">Website Pages</div>
+            <li class="nav-item">
+                <a href="edit-homepage.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a>
+            </li>
+            <li class="nav-item">
+                <a href="edit-about.html" class="nav-link"><i class="fa-solid fa-circle-info"></i> About</a>
+            </li>
+            <li class="nav-item">
+                <a href="edit-portfolio.html" class="nav-link"><i class="fa-solid fa-briefcase"></i> Portfolio</a>
+            </li>
+            <li class="nav-item">
+                <a href="edit-clients.html" class="nav-link"><i class="fa-solid fa-users"></i> Clients</a>
+            </li>
+            <li class="nav-item">
+                <a href="edit-tutorials.html" class="nav-link"><i class="fa-solid fa-graduation-cap"></i> Tutorials</a>
+            </li>
+            <li class="nav-item">
+                <a href="edit-contact.html" class="nav-link"><i class="fa-solid fa-envelope"></i> Contact</a>
+            </li>
+
+            <div class="nav-section">System</div>
+            <li class="nav-item">
+                <a href="../index.html" class="nav-link" style="color: var(--success);"><i class="fa-solid fa-globe"></i> View Site</a>
+            </li>
+            <li class="nav-item">
+                <a href="login.html" class="nav-link" style="color: var(--danger);"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="topbar">
+            <h1 class="page-title">Website Editor: Portfolio Page</h1>
+        </header>
+
+        <div class="dashboard-container">
+            <div class="glass-panel" style="padding: 32px; max-width: 800px; margin: 0 auto;">
+                <h3 style="margin-bottom: 24px; font-weight: 600; border-bottom: 1px solid var(--glass-border); padding-bottom: 12px;">Header Section</h3>
+                
+                <form id="editForm">
+                    <div class="form-group">
+                        <label>Page Title</label>
+                        <input type="text" id="pageTitle" class="form-control" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 32px;">
+                        <label>Page Subtitle</label>
+                        <textarea id="pageSubtitle" class="form-control" rows="3" required></textarea>
+                    </div>
+
+                    <h3 style="margin-bottom: 24px; font-weight: 600; border-bottom: 1px solid var(--glass-border); padding-bottom: 12px; margin-top: 32px;">Manage Portfolio Items</h3>
+                    
+                    <div style="background: rgba(255,255,255,0.05); padding: 24px; border-radius: 12px; margin-bottom: 32px;">
+                        <h5 style="margin-bottom: 16px; font-weight: 600;">Add New Project</h5>
+                        <div class="form-group">
+                            <label>Project Title</label>
+                            <input type="text" id="projectTitle" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="projectCategory" class="form-control" style="background: rgba(255,255,255,0.1); color: white; border: 1px solid var(--glass-border);">
+                                <option value="Editor" style="color: black;">Editor</option>
+                                <option value="Designer" style="color: black;">Designer</option>
+                                <option value="Creator" style="color: black;">Creator</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Project URL (Optional)</label>
+                            <input type="url" id="projectUrl" class="form-control" placeholder="https://example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Project Image (Upload)</label>
+                            <input type="file" id="projectImage" class="form-control" accept="image/*">
+                        </div>
+                        <button type="button" id="addProjectBtn" class="btn btn-outline-premium" style="width: 100%; border: 1px solid var(--primary-color); background: transparent; color: white; padding: 10px; border-radius: 8px;"><i class="fa-solid fa-plus"></i> Add to Portfolio</button>
+                    </div>
+
+                    <h5 style="margin-bottom: 16px; font-weight: 600;">Current Portfolio</h5>
+                    <div id="portfolioList" style="margin-bottom: 32px; display: flex; flex-direction: column; gap: 12px;">
+                        <!-- Injected JS -->
+                    </div>
+
+                    <div style="display: flex; gap: 16px; align-items: center;">
+                        <button type="submit" class="btn-primary" style="width: 200px;">
+                            <i class="fa-solid fa-floppy-disk" style="margin-right: 8px;"></i> Save Changes
+                        </button>
+                        <span id="saveStatus" style="color: var(--success); display: none; font-weight: 500;"><i class="fa-solid fa-check"></i> Published Successfully!</span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/admin.js"></script>
+    <script>
+        let portfolioItems = [];
+
+        function renderPortfolioList() {
+            const list = document.getElementById('portfolioList');
+            if(portfolioItems.length === 0) {
+                list.innerHTML = '<p style="color: #888;">No projects yet.</p>';
+                return;
+            }
+            list.innerHTML = portfolioItems.map((item, index) => `
+                <div style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; display: flex; align-items: center; justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <img src="${item.image}" style="width: 60px; height: 40px; object-fit: cover; border-radius: 4px;">
+                        <div>
+                            <div style="font-weight: 600;">${item.title}</div>
+                            <div style="font-size: 12px; color: var(--primary-color);">${item.category}</div>
+                        </div>
+                    </div>
+                    <button type="button" onclick="deleteProject(${index})" style="background: transparent; border: none; color: var(--danger); cursor: pointer;"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            `).join('');
+        }
+
+        window.deleteProject = (index) => {
+            portfolioItems.splice(index, 1);
+            localStorage.setItem('danki_portfolio_items', JSON.stringify(portfolioItems));
+            renderPortfolioList();
+        };
+
+        let tempImageBase64 = '';
+        document.getElementById('projectImage').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if(file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    tempImageBase64 = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.getElementById('addProjectBtn').addEventListener('click', () => {
+            const title = document.getElementById('projectTitle').value;
+            const category = document.getElementById('projectCategory').value;
+            const url = document.getElementById('projectUrl').value;
+            
+            if(!title || !tempImageBase64) {
+                alert('Please provide a title and image.');
+                return;
+            }
+
+            portfolioItems.push({ title, category, url, image: tempImageBase64 });
+            localStorage.setItem('danki_portfolio_items', JSON.stringify(portfolioItems));
+            
+            // reset form
+            document.getElementById('projectTitle').value = '';
+            document.getElementById('projectUrl').value = '';
+            document.getElementById('projectImage').value = '';
+            tempImageBase64 = '';
+            
+            renderPortfolioList();
+        });
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load header data
+            const rawData = localStorage.getItem('danki_portfolio_data');
+            if(rawData) {
+                const data = JSON.parse(rawData);
+                document.getElementById('pageTitle').value = data.title || '';
+                document.getElementById('pageSubtitle').value = data.subtitle || '';
+            }
+
+            // Load portfolio items
+            const rawItems = localStorage.getItem('danki_portfolio_items');
+            if(rawItems) {
+                portfolioItems = JSON.parse(rawItems);
+            } else {
+                portfolioItems = [
+                    { title: 'Cinematic Video Edit', category: 'Editor', image: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=600&q=80' },
+                    { title: 'Modern UI/UX Design', category: 'Designer', image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=600&q=80' },
+                    { title: 'YouTube Content Creation', category: 'Creator', image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=600&q=80' }
+                ];
+            }
+            renderPortfolioList();
+        });
+
+        document.getElementById('editForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Saving...';
+
+            const payload = {
+                title: document.getElementById('pageTitle').value,
+                subtitle: document.getElementById('pageSubtitle').value
+            };
+
+            localStorage.setItem('danki_portfolio_data', JSON.stringify(payload));
+
+            
+            setTimeout(() => {
+                const status = document.getElementById('saveStatus');
+                status.style.display = 'inline-block';
+                setTimeout(() => status.style.display = 'none', 3000);
+                btn.innerHTML = originalText;
+            }, 500);
+        });
+    </script>
+</body>
+</html>

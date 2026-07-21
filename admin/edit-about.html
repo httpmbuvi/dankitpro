@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit About | Danki Super Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+    <!-- Sidebar Menu -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-layer-group" style="color: var(--accent-color);"></i>
+                Danki CMS
+            </div>
+        </div>
+
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="dashboard.html" class="nav-link"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+            </li>
+
+            <div class="nav-section">Website Pages</div>
+            <li class="nav-item">
+                <a href="edit-homepage.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a>
+            </li>
+            <li class="nav-item">
+                <a href="edit-about.html" class="nav-link"><i class="fa-solid fa-circle-info"></i> About</a>
+            </li>
+            <li class="nav-item">
+                <a href="edit-portfolio.html" class="nav-link"><i class="fa-solid fa-briefcase"></i> Portfolio</a>
+            </li>
+            <li class="nav-item">
+                <a href="edit-clients.html" class="nav-link"><i class="fa-solid fa-users"></i> Clients</a>
+            </li>
+            <li class="nav-item">
+                <a href="edit-tutorials.html" class="nav-link"><i class="fa-solid fa-graduation-cap"></i> Tutorials</a>
+            </li>
+            <li class="nav-item">
+                <a href="edit-contact.html" class="nav-link"><i class="fa-solid fa-envelope"></i> Contact</a>
+            </li>
+
+            <div class="nav-section">System</div>
+            <li class="nav-item">
+                <a href="../index.html" class="nav-link" style="color: var(--success);"><i class="fa-solid fa-globe"></i> View Site</a>
+            </li>
+            <li class="nav-item">
+                <a href="login.html" class="nav-link" style="color: var(--danger);"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="topbar">
+            <h1 class="page-title">Website Editor: About Page</h1>
+        </header>
+
+        <div class="dashboard-container">
+            <div class="glass-panel" style="padding: 32px; max-width: 800px; margin: 0 auto;">
+                <h3 style="margin-bottom: 24px; font-weight: 600; border-bottom: 1px solid var(--glass-border); padding-bottom: 12px;">Header Section</h3>
+                
+                <form id="editForm">
+                    <div class="form-group">
+                        <label>Page Title</label>
+                        <input type="text" id="pageTitle" class="form-control" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 32px;">
+                        <label>Page Subtitle</label>
+                        <textarea id="pageSubtitle" class="form-control" rows="3" required></textarea>
+                    </div>
+
+                    <h3 style="margin-bottom: 24px; font-weight: 600; border-bottom: 1px solid var(--glass-border); padding-bottom: 12px; margin-top: 32px;">Our Story Section</h3>
+                    <div class="form-group">
+                        <label>Story Title</label>
+                        <input type="text" id="aboutStoryTitle" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Story Text</label>
+                        <textarea id="aboutStoryText" class="form-control" rows="5"></textarea>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 32px;">
+                        <label>Story Image (Upload)</label>
+                        <input type="file" id="aboutImage" class="form-control" accept="image/*">
+                        <img id="aboutImagePreview" src="" style="max-width: 200px; margin-top: 10px; display: none; border-radius: 8px;">
+                    </div>
+
+                    <h3 style="margin-bottom: 24px; font-weight: 600; border-bottom: 1px solid var(--glass-border); padding-bottom: 12px; margin-top: 32px;">Company Profile (PDF)</h3>
+                    <div class="form-group" style="margin-bottom: 32px;">
+                        <label>Upload Company Profile</label>
+                        <input type="file" id="companyProfile" class="form-control" accept=".pdf">
+                        <small style="color: var(--text-muted); display: block; margin-top: 8px;"><i class="fa-solid fa-triangle-exclamation"></i> Max file size: 2MB (Because this runs on Local Storage without a server)</small>
+                        <p id="companyProfileName" style="color: var(--primary-color); margin-top: 10px; font-weight: bold; display: none;"></p>
+                    </div>
+
+                    <h3 style="margin-bottom: 24px; font-weight: 600; border-bottom: 1px solid var(--glass-border); padding-bottom: 12px; margin-top: 32px;">Director Profile</h3>
+                    <div class="form-group">
+                        <label>Director Name</label>
+                        <input type="text" id="directorName" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Director Role</label>
+                        <input type="text" id="directorRole" class="form-control" placeholder="e.g. Managing Director">
+                    </div>
+                    <div class="form-group">
+                        <label>Director Message</label>
+                        <textarea id="directorMessage" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 32px;">
+                        <label>Passport Photo (Upload)</label>
+                        <input type="file" id="directorPhoto" class="form-control" accept="image/*">
+                        <img id="directorPhotoPreview" src="" style="width: 100px; height: 100px; object-fit: cover; margin-top: 10px; display: none; border-radius: 50%;">
+                    </div>
+
+                    <div style="display: flex; gap: 16px; align-items: center;">
+                        <button type="submit" class="btn-primary" style="width: 200px;">
+                            <i class="fa-solid fa-floppy-disk" style="margin-right: 8px;"></i> Save Changes
+                        </button>
+                        <span id="saveStatus" style="color: var(--success); display: none; font-weight: 500;"><i class="fa-solid fa-check"></i> Published Successfully!</span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/admin.js"></script>
+    <script>
+        let currentImageBase64 = '';
+        let directorImageBase64 = '';
+        let companyProfileBase64 = '';
+        let companyProfileFileName = '';
+
+        document.getElementById('companyProfile').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if(file) {
+                if (file.size > 2.5 * 1024 * 1024) {
+                    alert('File is too large! Please keep it under 2.5MB for Local Storage compatibility.');
+                    e.target.value = '';
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    companyProfileBase64 = event.target.result;
+                    companyProfileFileName = file.name;
+                    const preview = document.getElementById('companyProfileName');
+                    preview.innerHTML = '<i class="fa-solid fa-file-pdf"></i> Ready to save: ' + file.name;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.getElementById('aboutImage').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if(file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    currentImageBase64 = event.target.result;
+                    const preview = document.getElementById('aboutImagePreview');
+                    preview.src = currentImageBase64;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.getElementById('directorPhoto').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if(file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    directorImageBase64 = event.target.result;
+                    const preview = document.getElementById('directorPhotoPreview');
+                    preview.src = directorImageBase64;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const rawData = localStorage.getItem('danki_about_data');
+            if(rawData) {
+                const data = JSON.parse(rawData);
+                document.getElementById('pageTitle').value = data.title || '';
+                document.getElementById('pageSubtitle').value = data.subtitle || '';
+                document.getElementById('aboutStoryTitle').value = data.storyTitle || '';
+                document.getElementById('aboutStoryText').value = data.storyText || '';
+                document.getElementById('directorName').value = data.directorName || '';
+                document.getElementById('directorRole').value = data.directorRole || '';
+                document.getElementById('directorMessage').value = data.directorMessage || '';
+
+                if(data.storyImage) {
+                    currentImageBase64 = data.storyImage;
+                    const preview = document.getElementById('aboutImagePreview');
+                    preview.src = currentImageBase64;
+                    preview.style.display = 'block';
+                }
+                if(data.directorPhoto) {
+                    directorImageBase64 = data.directorPhoto;
+                    const preview = document.getElementById('directorPhotoPreview');
+                    preview.src = directorImageBase64;
+                    preview.style.display = 'block';
+                }
+                if(data.companyProfile) {
+                    companyProfileBase64 = data.companyProfile;
+                    companyProfileFileName = data.companyProfileName || 'Company_Profile.pdf';
+                    const preview = document.getElementById('companyProfileName');
+                    preview.innerHTML = '<i class="fa-solid fa-file-pdf"></i> Currently Saved: ' + companyProfileFileName;
+                    preview.style.display = 'block';
+                }
+            }
+        });
+
+        document.getElementById('editForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Saving...';
+
+            const payload = {
+                title: document.getElementById('pageTitle').value,
+                subtitle: document.getElementById('pageSubtitle').value,
+                storyTitle: document.getElementById('aboutStoryTitle').value,
+                storyText: document.getElementById('aboutStoryText').value,
+                storyImage: currentImageBase64,
+                directorName: document.getElementById('directorName').value,
+                directorRole: document.getElementById('directorRole').value,
+                directorMessage: document.getElementById('directorMessage').value,
+                directorPhoto: directorImageBase64,
+                companyProfile: companyProfileBase64,
+                companyProfileName: companyProfileFileName
+            };
+
+            localStorage.setItem('danki_about_data', JSON.stringify(payload));
+
+            
+            setTimeout(() => {
+                const status = document.getElementById('saveStatus');
+                status.style.display = 'inline-block';
+                setTimeout(() => status.style.display = 'none', 3000);
+                btn.innerHTML = originalText;
+            }, 500);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Dankit-Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation (Same as index.html) -->
+    <nav class="navbar navbar-expand-lg fixed-top py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4" href="index.html">
+                <span style="color: var(--primary-color)">Dankit</span>-Pro
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="clients.html">Clients</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tutorials.html">Tutorials</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-3">
+                        <button id="themeToggle" class="btn" title="Toggle Dark/Light Mode"></button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="py-5 mt-5 bg-light" style="background: var(--nav-bg) !important;">
+        <div class="container py-5 text-center reveal active">
+            <h1 id="cms-pageTitle" class="fw-bold">Our Portfolio</h1>
+            <p id="cms-pageSubtitle" class="text-muted">Explore our latest and greatest projects.</p>
+        </div>
+    </section>
+
+    <!-- Portfolio Content -->
+    <section class="py-5">
+        <div class="container py-4 reveal">
+            <!-- Filter -->
+            <div class="d-flex justify-content-center mb-5 gap-2 flex-wrap" id="portfolioFilters">
+                <button class="btn btn-premium active filter-btn" data-filter="all">All</button>
+                <button class="btn btn-outline-secondary filter-btn" data-filter="Editor">Editor</button>
+                <button class="btn btn-outline-secondary filter-btn" data-filter="Designer">Designer</button>
+                <button class="btn btn-outline-secondary filter-btn" data-filter="Creator">Creator</button>
+            </div>
+
+            <!-- Grid -->
+            <div class="row g-4" id="portfolioGrid">
+                <!-- Injected via JS -->
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Same as index.html) -->
+    <footer class="py-5 mt-5" style="background: var(--nav-bg); border-top: 1px solid var(--glass-border);">
+        <div class="container">
+            <div class="text-center">
+                <p class="text-muted mb-0">&copy; 2026 Dankit-Pro. All rights reserved. | <a href="admin/login.html" class="text-muted text-decoration-none fw-bold">Admin Login</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('portfolioGrid');
+            let allProjects = [];
+
+            // Fetch from LocalStorage instead of PHP
+            const rawItems = localStorage.getItem('danki_portfolio_items');
+            if (rawItems) {
+                allProjects = JSON.parse(rawItems);
+                renderProjects(allProjects);
+            } else {
+                // Default mock data if empty
+                allProjects = [
+                    { title: 'Cinematic Video Edit', category: 'Editor', image: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=600&q=80' },
+                    { title: 'Modern UI/UX Design', category: 'Designer', image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=600&q=80' },
+                    { title: 'YouTube Content Creation', category: 'Creator', image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=600&q=80' }
+                ];
+                renderProjects(allProjects);
+            }
+
+            function renderProjects(projects) {
+                if(projects.length === 0) {
+                    grid.innerHTML = '<p class="text-muted text-center w-100">No projects found.</p>';
+                    return;
+                }
+
+                grid.innerHTML = projects.map(p => `
+                    <div class="col-md-6 col-lg-4 portfolio-item" data-category="${p.category}">
+                        <div class="card bg-dark text-white border-0 overflow-hidden h-100 shadow-sm" style="border-radius: 12px;">
+                            <img src="${p.image}" class="card-img h-100" style="object-fit: cover; min-height: 250px;" alt="${p.title}">
+                            <div class="card-img-overlay d-flex flex-column justify-content-end" style="background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);">
+                                <h5 class="card-title fw-bold mb-1">${p.title}</h5>
+                                <p class="card-text text-primary small fw-semibold text-uppercase tracking-wider mb-2">${p.category}</p>
+                                ${p.url ? '<a href="' + p.url + '" target="_blank" class="btn btn-sm btn-outline-light" style="width: fit-content;"><i class="fa-solid fa-link"></i> View Site</a>' : ''}
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Filter logic
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('btn-premium', 'active');
+                        b.classList.add('btn-outline-secondary');
+                    });
+                    e.target.classList.remove('btn-outline-secondary');
+                    e.target.classList.add('btn-premium', 'active');
+
+                    const filter = e.target.getAttribute('data-filter');
+                    
+                    const items = document.querySelectorAll('.portfolio-item');
+                    items.forEach(item => {
+                        if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
+
