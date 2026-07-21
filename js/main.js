@@ -458,3 +458,16 @@ document.addEventListener('DOMContentLoaded', () => {
             });
     }
 });
+
+    // Auto-close Offcanvas on mobile when clicking a link
+    const offcanvasLinks = document.querySelectorAll(".offcanvas-body .nav-link");
+    offcanvasLinks.forEach(link => {
+        link.addEventListener("click", () => {
+            const offcanvasEl = document.getElementById("navbarNav");
+            if (offcanvasEl && offcanvasEl.classList.contains("show")) {
+                const bsOffcanvas = bootstrap.Offcanvas.getInstance(offcanvasEl);
+                if (bsOffcanvas) bsOffcanvas.hide();
+            }
+        });
+    });
+

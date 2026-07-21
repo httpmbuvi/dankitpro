@@ -15,10 +15,15 @@
             <a class="navbar-brand fw-bold fs-4" href="index.html">
                 <span style="color: var(--primary-color)">Dankit</span>-Pro
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarNav">
+                <i class="fa-solid fa-bars fs-3 text-white"></i>
             </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
+            <div class="offcanvas offcanvas-end" tabindex="-1" id="navbarNav">
+                <div class="offcanvas-header border-bottom" style="border-color: rgba(255,255,255,0.1) !important;">
+                    <h5 class="offcanvas-title text-white fw-bold">Menu</h5>
+                    <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
                 <ul class="navbar-nav ms-auto align-items-center">
                     <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
@@ -43,6 +48,69 @@
 
     <section class="py-5">
         <div class="container py-4 reveal">
+            
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-5 gap-3">
+                <div class="input-group" style="max-width: 400px; border-radius: 12px; overflow: hidden; border: 1px solid var(--glass-border);">
+                    <span class="input-group-text bg-dark border-0 text-muted"><i class="fa-solid fa-magnifying-glass"></i></span>
+                    <input type="text" id="tutorialSearch" class="form-control bg-dark border-0 text-white shadow-none" placeholder="Search tutorials...">
+                </div>
+                <select id="tutorialCategory" class="form-select bg-dark border-0 text-white shadow-none w-auto" style="border-radius: 12px; border: 1px solid var(--glass-border) !important;">
+                    <option value="all">All Categories</option>
+                </select>
+            </div>
+            <div class="row g-4" id="tutorialList">
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5 mt-5" style="background: var(--nav-bg); border-top: 1px solid var(--glass-border);">
+        <div class="container">
+            <div class="text-center">
+                <p class="text-muted mb-0">&copy; 2026 Dankit-Pro. All rights reserved. | <a href="admin/login.html" class="text-muted text-decoration-none fw-bold">Admin Login</a></p>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+
+    <!-- Premium Video Paywall Modal -->
+    <div class="modal fade" id="paywallModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass" style="border-radius: 20px; overflow: hidden; background: rgba(10, 10, 15, 0.95);">
+                <div class="modal-body text-center p-5">
+                    <i class="fa-solid fa-crown text-warning mb-3" style="font-size: 3rem;"></i>
+                    <h3 class="fw-bold mb-3 text-white">Unlock Premium Video</h3>
+                    <p class="text-muted mb-4">Get unlimited access to the tutorial <br><strong id="paywallTitle" class="text-primary"></strong></p>
+                    
+                    <div class="price-box mb-4" style="background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); padding: 16px; border-radius: 12px;">
+                        <span class="text-muted d-block small mb-1">One-time Payment</span>
+                        <h2 class="fw-bold text-white mb-0">500 KES</h2>
+                    </div>
+
+                    <p class="small text-muted mb-4">Clicking Pay Now will open WhatsApp to securely complete your M-Pesa transaction.</p>
+
+                    <div class="d-flex gap-3 justify-content-center">
+                        <button type="button" class="btn btn-outline-light px-4" data-bs-dismiss="modal">Cancel</button>
+                        <a href="#" id="payNowBtn" class="btn btn-premium px-4" target="_blank"><i class="fa-brands fa-whatsapp me-2"></i>Pay Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openPaywall(encodedTitle) {
+            const title = decodeURIComponent(encodedTitle);
+            document.getElementById('paywallTitle').innerText = title;
+            
+            // Construct WhatsApp Message
+            const phone = "254717118089";
+            const message = encodeURIComponent(`Hello, I would like to pay 500 KES to unlock the premium tutorial: "${title}". Please provide the M-Pesa Till/Paybill number.`);
+            document.getElementById('payNowBtn').href = `https://wa.me/${phone}?text=${message}`;
             <div class="row g-4" id="tutorialList">
                 <div class="text-center py-5">
                     <div class="spinner-border text-primary" role="status"></div>
@@ -102,18 +170,54 @@
             modal.show();
         }
 
+        let allTutorials = [];
+
         document.addEventListener('DOMContentLoaded', async () => {
             const rawItems = localStorage.getItem('danki_tutorials_items');
-            let data = [];
             if (rawItems) {
-                data = JSON.parse(rawItems);
+                allTutorials = JSON.parse(rawItems);
             } else {
-                data = [
+                allTutorials = [
                     { category: 'Development', title: 'Getting Started with Local Storage', content: 'Learn how to build serverless apps using your browser.' },
                     { category: 'Design', title: 'UI Aesthetics', content: 'Modern design principles for web apps.' }
                 ];
             }
             
+            populateCategories();
+            await renderTutorials(allTutorials);
+
+            // Listeners
+            document.getElementById('tutorialSearch').addEventListener('input', filterTutorials);
+            document.getElementById('tutorialCategory').addEventListener('change', filterTutorials);
+        });
+
+        function populateCategories() {
+            const cats = new Set(allTutorials.map(t => t.category));
+            const select = document.getElementById('tutorialCategory');
+            cats.forEach(c => {
+                if(c) {
+                    const opt = document.createElement('option');
+                    opt.value = c;
+                    opt.textContent = c;
+                    select.appendChild(opt);
+                }
+            });
+        }
+
+        async function filterTutorials() {
+            const query = document.getElementById('tutorialSearch').value.toLowerCase();
+            const cat = document.getElementById('tutorialCategory').value;
+            
+            const filtered = allTutorials.filter(t => {
+                const matchesSearch = t.title.toLowerCase().includes(query) || t.content.toLowerCase().includes(query);
+                const matchesCat = cat === 'all' || t.category === cat;
+                return matchesSearch && matchesCat;
+            });
+            
+            await renderTutorials(filtered);
+        }
+
+        async function renderTutorials(data) {
             const list = document.getElementById('tutorialList');
             if(data.length > 0) {
                 let html = '';
@@ -130,7 +234,7 @@
                                 console.error("Could not load video blob:", e);
                             }
                         } else {
-                            finalVideoSrc = t.videoData; // Legacy base64 support
+                            finalVideoSrc = t.videoData;
                         }
                     }
 
@@ -152,11 +256,9 @@
                 }
                 list.innerHTML = html;
             } else {
-                list.innerHTML = '<p class="text-center w-100 text-muted">No tutorials available right now.</p>';
+                list.innerHTML = '<p class="text-center w-100 text-muted">No tutorials found matching your search.</p>';
             }
-        });
+        }
     </script>
 </body>
 </html>
-
-

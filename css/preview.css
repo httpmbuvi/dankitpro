@@ -1,0 +1,92 @@
+
+:root {
+    --toolbar-bg: #111;
+    --toolbar-text: #fff;
+    --frame-bg: #222;
+}
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #050505;
+    color: white;
+    font-family: "Inter", sans-serif;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+.preview-toolbar {
+    background: var(--toolbar-bg);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #333;
+    flex-wrap: wrap;
+    z-index: 100;
+}
+.preview-toolbar button {
+    background: #222;
+    border: 1px solid #444;
+    color: #ccc;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.preview-toolbar button:hover, .preview-toolbar button.active {
+    background: var(--primary-color, #bfff00);
+    color: #000;
+    border-color: var(--primary-color, #bfff00);
+}
+.preview-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: auto;
+    padding: 40px;
+    background: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%);
+}
+.device-frame {
+    background: #000;
+    border-radius: 36px;
+    padding: 15px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8), inset 0 0 0 2px #444;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    margin: auto;
+}
+.device-frame.tablet { border-radius: 24px; padding: 25px; }
+.device-frame.desktop { border-radius: 12px; padding: 10px; padding-top: 30px; }
+.device-frame.desktop::before {
+    content: "•••";
+    position: absolute;
+    top: 5px; left: 15px;
+    color: #666; font-size: 24px; line-height: 15px; letter-spacing: 2px;
+}
+.device-notch {
+    position: absolute;
+    top: 15px; left: 50%;
+    transform: translateX(-50%);
+    width: 120px; height: 25px;
+    background: #000;
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+    z-index: 10;
+}
+.device-frame.desktop .device-notch, .device-frame.tablet .device-notch { display: none; }
+.preview-iframe {
+    width: 100%; height: 100%;
+    border: none;
+    background: #fff;
+    border-radius: 24px;
+    overflow: hidden;
+}
+.device-frame.tablet .preview-iframe { border-radius: 12px; }
+.device-frame.desktop .preview-iframe { border-radius: 4px; }
+

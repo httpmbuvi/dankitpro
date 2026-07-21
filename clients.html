@@ -18,23 +18,30 @@
             <a class="navbar-brand fw-bold fs-4" href="index.html">
                 <span style="color: var(--primary-color)">Dankit</span>-Pro
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#navbarNav">
+                <i class="fa-solid fa-bars fs-3 text-white"></i>
             </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto align-items-center">
-                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="clients.html">Clients</a></li>
-                    <li class="nav-item"><a class="nav-link" href="tutorials.html">Tutorials</a></li>
-                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-                    <li class="nav-item ms-3">
-                        <button id="themeToggle" class="btn" title="Toggle Dark/Light Mode"></button>
-                    </li>
-                </ul>
+            <div class="offcanvas offcanvas-end" tabindex="-1" id="navbarNav">
+                <div class="offcanvas-header border-bottom" style="border-color: rgba(255,255,255,0.1) !important;">
+                    <h5 class="offcanvas-title text-white fw-bold">Menu</h5>
+                    <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="offcanvas"
+                        aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="clients.html">Clients</a></li>
+                        <li class="nav-item"><a class="nav-link" href="tutorials.html">Tutorials</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                        <li class="nav-item ms-3">
+                            <button id="themeToggle" class="btn" title="Toggle Dark/Light Mode"></button>
+                        </li>
+                    </ul>
+                </div>
             </div>
-        </div>
     </nav>
 
     <section class="py-5 mt-5 bg-light" style="background: var(--nav-bg) !important;">
